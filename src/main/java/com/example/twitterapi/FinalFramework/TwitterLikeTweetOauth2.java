@@ -4,15 +4,15 @@ package com.example.twitterapi.FinalFramework;
 //}
 
 import com.example.twitterapi.TwitterApiApplication;
-import com.example.twitterapi.model.AccountClass;
-import com.example.twitterapi.model.Variables;
+import com.example.twitterapi.FinalFramework.model.AccountClass;
+import com.example.twitterapi.FinalFramework.model.Variables;
 import org.springframework.stereotype.Service;
 
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.URI;
-import java.util.Map;
+
 @Service
 public class TwitterLikeTweetOauth2 {
     private  final SearchTweetService searchTweetService;

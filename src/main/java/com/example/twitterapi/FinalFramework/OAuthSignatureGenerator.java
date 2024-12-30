@@ -1,8 +1,8 @@
 package com.example.twitterapi.FinalFramework;
 
+import com.example.twitterapi.FinalFramework.model.AccountClass;
+import com.example.twitterapi.FinalFramework.model.Variables;
 import com.example.twitterapi.TwitterApiApplication;
-import com.example.twitterapi.model.AccountClass;
-import com.example.twitterapi.model.Variables;
 import org.springframework.stereotype.Service;
 
 import java.net.URLEncoder;
@@ -22,10 +22,8 @@ public class OAuthSignatureGenerator {
         this.searchTweetService = searchTweetService;
     }
 
-    public static void main(String[] args) throws Exception {
-        //signatureGenerator();
-    }
-    private void signatureGenerator() throws Exception {
+
+    public void signatureGenerator() throws Exception {
         AccountClass accountClass=searchTweetService.MapAccountCredentialsToClass(TwitterApiApplication.AMKENYAN);
         logger.info("accountClass "+accountClass.getConsumerKey());
         Variables variables=searchTweetService.mapVariablesToClass(TwitterApiApplication.VARIABLES);

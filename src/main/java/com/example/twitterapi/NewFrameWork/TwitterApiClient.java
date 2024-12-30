@@ -2,8 +2,8 @@ package com.example.twitterapi.NewFrameWork;
 
 import com.example.twitterapi.FinalFramework.SearchTweetService;
 import com.example.twitterapi.TwitterApiApplication;
-import com.example.twitterapi.model.AccountClass;
-import com.example.twitterapi.model.Variables;
+import com.example.twitterapi.FinalFramework.model.AccountClass;
+import com.example.twitterapi.FinalFramework.model.Variables;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.RequestEntity;

@@ -23,8 +23,6 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 @Service
-@NoArgsConstructor
-@RequiredArgsConstructor
 public class TwitterLoginService {
 
     Logger logger =Logger.getLogger(TwitterLoginService.class.getName());

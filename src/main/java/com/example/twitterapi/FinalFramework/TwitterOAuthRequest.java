@@ -1,7 +1,7 @@
 package com.example.twitterapi.FinalFramework;
 
 import com.example.twitterapi.TwitterApiApplication;
-import com.example.twitterapi.model.AccountClass;
+import com.example.twitterapi.FinalFramework.model.AccountClass;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.Mac;

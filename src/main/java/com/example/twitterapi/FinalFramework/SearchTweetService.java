@@ -1,9 +1,10 @@
 package com.example.twitterapi.FinalFramework;
 
 import com.example.twitterapi.NewFrameWork.TwitterSearch.TwitterConfig;
-import com.example.twitterapi.model.AccountClass;
-import com.example.twitterapi.model.Variables;
+import com.example.twitterapi.FinalFramework.model.AccountClass;
+import com.example.twitterapi.FinalFramework.model.Variables;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.Data;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -67,7 +68,6 @@ public class SearchTweetService {
     public AccountClass MapAccountCredentialsToClass(String accountName) {
         Map<String, String> stringStringMap= twitterConfig.getAccountConfig(accountName);
         AccountClass accountClass=new AccountClass();
-        accountClass.setAccount(accountName);
         accountClass.setAccountType(stringStringMap.get("account-type"));
         accountClass.setBearerToken(stringStringMap.get("bearer-token"));
         accountClass.setConsumerKey(stringStringMap.get("consumer-key"));
@@ -75,6 +75,29 @@ public class SearchTweetService {
         accountClass.setAccessToken(stringStringMap.get("access_token"));
         accountClass.setAccessTokenSecret(stringStringMap.get("Access_Token_Secret"));
         return accountClass;
+    }
+
+    public static void main(String[] args) {
+        Account account =new Account();
+        account.setName("my name");
+        System.out.println("name is "+account.getName());
+    }
+
+    /*@Data
+    private static class Account {
+        private String name;
+    }*/
+
+    public static class Account {
+        private String name;
+
+        public String getName() {
+            return name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
     }
 
     public Variables mapVariablesToClass(String accountName) {

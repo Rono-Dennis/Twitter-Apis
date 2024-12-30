@@ -1,8 +1,8 @@
 package com.example.twitterapi.FinalFramework;
 
 import com.example.twitterapi.TwitterApiApplication;
-import com.example.twitterapi.model.AccountClass;
-import com.example.twitterapi.model.Variables;
+import com.example.twitterapi.FinalFramework.model.AccountClass;
+import com.example.twitterapi.FinalFramework.model.Variables;
 import com.github.scribejava.apis.TwitterApi;
 import com.github.scribejava.core.builder.ServiceBuilder;
 import com.github.scribejava.core.model.OAuth1AccessToken;
