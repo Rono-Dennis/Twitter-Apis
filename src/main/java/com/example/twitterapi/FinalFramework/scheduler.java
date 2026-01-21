@@ -1,6 +1,7 @@
 package com.example.twitterapi.FinalFramework;
 
 import com.example.twitterapi.TwitterApiApplication;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import jakarta.annotation.PostConstruct;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -20,15 +21,33 @@ public class scheduler {
     Logger logger = Logger.getLogger(scheduler.class.getName());
     private final ScheduledExecutorService executorService = Executors.newScheduledThreadPool(10);
     private final SearchTweetService searchTweetService;
+    private final TweetService tweetService;
+    private final TweetServiceNew tweetServiceNew;
 
-    public scheduler(SearchTweetService searchTweetService) {
+    public scheduler(SearchTweetService searchTweetService, TweetService tweetService, TweetServiceNew tweetServiceNew) {
         this.searchTweetService = searchTweetService;
+        this.tweetService = tweetService;
+        this.tweetServiceNew = tweetServiceNew;
     }
 
-    @PostConstruct
-    public void init() {
+    //@PostConstruct
+    public void init() throws Exception {
         logger.info("scheduling...");
-        scheduleMultiThreadedTasks();
+        //searchTweetService.commentLastTweet(TUJI_MAN);
+        //tweetService.replyTo("teenairobian", TwitterApiApplication.TUJI_MAN,"Brilliant",);
+        //tweetServiceNew.replyToLatestTweet("teenairobian",TwitterApiApplication.TUJI_MAN,"Brilliant");
+        //tweetServiceNew.replyToLatestTweet("teenairobian", INSPRING,"Brilliant");
+        //tweetServiceNew.search("teenairobian", RONO755);
+        //tweetServiceNew.getLatestTweetByUserId("1718094385378643968",AMKENYAN);
+        tweetServiceNew.replyToTeenairobian("1718094385378643968",RONO755);
+        tweetServiceNew.replyToTeenairobian("1718094385378643968",TUJI_MAN);
+        tweetServiceNew.replyToTeenairobian("1718094385378643968",AMKENYAN);
+        tweetServiceNew.replyToTeenairobian("1718094385378643968",INSPRING);
+        tweetServiceNew.viewPost("1718094385378643968",RONO755);
+        tweetServiceNew.viewPost("1718094385378643968",TUJI_MAN);
+        tweetServiceNew.viewPost("1718094385378643968",AMKENYAN);
+        tweetServiceNew.viewPost("1718094385378643968",INSPRING);
+        //scheduleMultiThreadedTasks();
     }
 
     private void scheduleMultiThreadedTasks() {
