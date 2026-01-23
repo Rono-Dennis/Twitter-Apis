@@ -22,7 +22,7 @@ public class TwitterAutomationScheduler {
     private TweetServiceNew tweetServiceNew;
 
     // List of accounts to rotate through
-    private final String[] accounts = {RONO755, TUJI_MAN, AMKENYAN, INSPRING};
+    private final String[] accounts = {RONENNI, TUJI_MAN, AMKENYAN, INSPRING, UP_UP_CHELSEA,BRITTANYTOLMAN};
     private int currentAccountIndex = 0;
 
     // Store the last fetched tweet ID and the time it was fetched

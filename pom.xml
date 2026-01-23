@@ -99,12 +99,6 @@
             <artifactId>scribejava-apis</artifactId>
             <version>8.3.3</version>
         </dependency>
-            <!-- Bucket4j for the rate-limiting algorithm -->
-            <!--<dependency>
-                <groupId>com.bucket4j</groupId>
-                <artifactId>bucket4j-core</artifactId>
-                <version>8.10.1</version>
-            </dependency>-->
             <!-- Redisson for distributed Redis support -->
             <dependency>
                 <groupId>org.redisson</groupId>
@@ -120,18 +114,16 @@
         </dependency>
 
         <!-- Redisson Integration for JDK 17 -->
-        <!-- Source: https://mvnrepository.com/artifact/com.bucket4j/bucket4j_jdk17-redisson -->
         <dependency>
             <groupId>com.bucket4j</groupId>
             <artifactId>bucket4j_jdk17-redisson</artifactId>
             <version>8.16.0</version>
             <scope>compile</scope>
         </dependency>
-
-
     </dependencies>
 
     <build>
+        <finalName>test-apis</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

@@ -25,7 +25,9 @@ public class TwitterApiApplication implements CommandLineRunner {
     public static final String TUJI_MAN="tuji_man";
     public static final String AMKENYAN="amkenyann";
     public static final String INSPRING="inSpring";
-    public static final String RONO755="rono755";
+    public static final String RONENNI="ronenni";
+    public static final String UP_UP_CHELSEA="up_up_chelsea";
+    public static final String BRITTANYTOLMAN="brittanyTolman47";
     public static final String VARIABLES="variables";
     public static final String DEFAULT_ACCOUNT="default";
     public static final String QUERY="from:man_tuji8006";

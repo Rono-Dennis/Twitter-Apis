@@ -39,11 +39,11 @@ public class scheduler {
         //tweetServiceNew.replyToLatestTweet("teenairobian", INSPRING,"Brilliant");
         //tweetServiceNew.search("teenairobian", RONO755);
         //tweetServiceNew.getLatestTweetByUserId("1718094385378643968",AMKENYAN);
-        tweetServiceNew.replyToTeenairobian("1718094385378643968",RONO755);
+        tweetServiceNew.replyToTeenairobian("1718094385378643968",RONENNI);
         tweetServiceNew.replyToTeenairobian("1718094385378643968",TUJI_MAN);
         tweetServiceNew.replyToTeenairobian("1718094385378643968",AMKENYAN);
         tweetServiceNew.replyToTeenairobian("1718094385378643968",INSPRING);
-        tweetServiceNew.viewPost("1718094385378643968",RONO755);
+        tweetServiceNew.viewPost("1718094385378643968",RONENNI);
         tweetServiceNew.viewPost("1718094385378643968",TUJI_MAN);
         tweetServiceNew.viewPost("1718094385378643968",AMKENYAN);
         tweetServiceNew.viewPost("1718094385378643968",INSPRING);
