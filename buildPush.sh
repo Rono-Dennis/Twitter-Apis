@@ -55,6 +55,14 @@ if [ "$yn" = "Yes" ]; then
   docker logout
   echo "Finished pushing docker image"
 
+  # Ask user for commit message
+  read -rp "Enter git commit message what was the change: " COMMIT_MESSAGE
+
+  if [ -z "$COMMIT_MESSAGE" ]; then
+    echo "Error: Commit message cannot be empty"
+    exit 1
+  fi
+
   git add . && git commit -m 'version number' && git push
   echo "Removing previous image"
   docker rmi "$prevImage"

@@ -67,7 +67,8 @@ public class TwitterAutomationScheduler {
                 // 3. Increment success counter
                 totalReplySuccessCount++;
 
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 logger.error("!!! [ERROR] Failed for {}: {}", account, e.getMessage());
                 if (e.getMessage().contains("429")) {
                     cachedTweetId = null; // Force refresh on next run if blocked
