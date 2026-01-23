@@ -38,8 +38,58 @@ public class TwitterAutomationScheduler {
     // Each account posts twice (4 accounts * 2 = 8 posts total)
     private static final int POST_LIMIT_BEFORE_REFRESH = 8;
 
+    private long lastDirectPostTime = 0;
+    private static final long THIRTY_MINUTES_MS = 30 * 60 * 1000;
+
     @Scheduled(fixedDelay = 60000)
+    void testPost() throws Exception {
+        String account = accounts[currentAccountIndex];
+        tweetServiceNew.executePostOnly(account);
+    }
     public void executeRotation() {
+        String account = accounts[currentAccountIndex];
+        String targetUserId = "1718094385378643968";
+
+        Bucket bucket = rateLimitService.resolveBucket(account);
+
+        if (bucket.tryConsume(1)) {
+            try {
+                // === NEW 30-MINUTE DIRECT POST LOGIC ===
+                // This runs inside the same 1-minute loop but only executes every 30 mins
+                if ((System.currentTimeMillis() - lastDirectPostTime) > THIRTY_MINUTES_MS) {
+                    logger.info(">>> [30-MIN TRIGGER] Executing direct timeline post for {}", account);
+                    tweetServiceNew.executePostOnly(account);
+                    lastDirectPostTime = System.currentTimeMillis();
+
+                    // Optional: return or skip the reply for this specific minute
+                    // to save quota, or continue to the reply logic below.
+                }
+
+                // === EXISTING REPLY CACHE LOGIC ===
+                if (cachedTweetId == null || (System.currentTimeMillis() - lastFetchTime) > REFRESH_INTERVAL_MS
+                        || totalReplySuccessCount >= POST_LIMIT_BEFORE_REFRESH) {
+
+                    logger.info("Fetching fresh Tweet ID...");
+                    cachedTweetId = tweetServiceNew.extractTweetId(targetUserId, account);
+                    lastFetchTime = System.currentTimeMillis();
+                    totalReplySuccessCount = 0;
+                }
+
+                // Execute the Reply
+                //tweetServiceNew.executeReplyOnly(cachedTweetId, account);
+                totalReplySuccessCount++;
+
+            } catch (Exception e) {
+                logger.error("!!! [ERROR] Failed for {}: {}", account, e.getMessage());
+                if (e.getMessage().contains("429")) { cachedTweetId = null; }
+            }
+        }
+
+        currentAccountIndex = (currentAccountIndex + 1) % accounts.length;
+    }
+
+    //@Scheduled(fixedDelay = 60000)
+    public void executeRotationOldNewEnhanced() {
         String account = accounts[currentAccountIndex];
         String targetUserId = "1718094385378643968";
 
