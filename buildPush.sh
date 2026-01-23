@@ -63,7 +63,7 @@ if [ "$yn" = "Yes" ]; then
     exit 1
   fi
 
-  git add . && git commit -m 'version number' && git push
+  git add . && git commit -m "$COMMIT_MESSAGE" && git push origin master
   echo "Removing previous image"
   docker rmi "$prevImage"
 else
