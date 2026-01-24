@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.ZoneId;
 
 import static com.example.twitterapi.TwitterApiApplication.*;
@@ -44,6 +45,13 @@ public class TwitterAutomationScheduler {
 
     @Scheduled(fixedDelay = 900000) // 15 minutes = 900,000ms
     public void executeRotation() {
+
+        // Check if current time is between 12am and 7am
+        if (isQuietHours()) {
+            logger.info("😴 Quiet hours (12am-7am). Scheduler skipped.");
+            return;
+        }
+
         String account = accounts[currentAccountIndex];
         String targetUserId = "1718094385378643968";
 
@@ -251,6 +259,15 @@ public class TwitterAutomationScheduler {
         }
 
         return false; // Not time yet
+    }
+
+    private boolean isQuietHours() {
+        LocalTime now = LocalTime.now();
+        LocalTime midnight = LocalTime.MIDNIGHT;
+        LocalTime sevenAM = LocalTime.of(7, 0);
+
+        // Check if current time is between 00:00 and 07:00
+        return now.isAfter(midnight) && now.isBefore(sevenAM) || now.equals(midnight);
     }
 }
 
