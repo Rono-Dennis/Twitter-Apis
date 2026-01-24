@@ -42,7 +42,7 @@ public class TwitterAutomationScheduler {
     // Each account posts twice (4 accounts * 2 = 8 posts total)
     private static final int POST_LIMIT_BEFORE_REFRESH = 8;
 
-    @Scheduled(fixedDelay = 1800000) // 30 minutes = 900,000ms
+    @Scheduled(fixedDelay = 900000) // 15 minutes = 900,000ms
     public void executeRotation() {
         String account = accounts[currentAccountIndex];
         String targetUserId = "1718094385378643968";

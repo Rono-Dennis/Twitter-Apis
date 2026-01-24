@@ -81,7 +81,7 @@ public class XRateLimitService {
 
         // 1 request per 15 minutes
         BucketConfiguration config = BucketConfiguration.builder()
-                .addLimit(Bandwidth.classic(1, Refill.intervally(1, Duration.ofMinutes(15))))
+                .addLimit(Bandwidth.classic(1, Refill.intervally(1, Duration.ofMinutes(30))))
                 .build();
 
         // FIX: Cast RedissonClient to Redisson to access the internal CommandExecutor
