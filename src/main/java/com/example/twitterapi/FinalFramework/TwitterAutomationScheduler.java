@@ -8,6 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+
 import static com.example.twitterapi.TwitterApiApplication.*;
 
 @Component
@@ -22,7 +26,7 @@ public class TwitterAutomationScheduler {
     private TweetServiceNew tweetServiceNew;
 
     // List of accounts to rotate through
-    private final String[] accounts = {RONENNI, TUJI_MAN, AMKENYAN, INSPRING, UP_UP_CHELSEA,BRITTANYTOLMAN};
+    private final String[] accounts = {RONENNI, TUJI_MAN, AMKENYAN, INSPRING};
     private int currentAccountIndex = 0;
 
     // Store the last fetched tweet ID and the time it was fetched
@@ -38,8 +42,54 @@ public class TwitterAutomationScheduler {
     // Each account posts twice (4 accounts * 2 = 8 posts total)
     private static final int POST_LIMIT_BEFORE_REFRESH = 8;
 
-    @Scheduled(fixedDelay = 60000)
+    @Scheduled(fixedDelay = 900000) // 15 minutes = 900,000ms
     public void executeRotation() {
+        String account = accounts[currentAccountIndex];
+        String targetUserId = "1718094385378643968";
+
+        Bucket bucket = rateLimitService.resolveBucket(account);
+
+        if (bucket.tryConsume(1)) {
+            try {
+                // 1. REFRESH LOGIC
+                boolean timeExpired = shouldRefreshAtMinute50();
+                //boolean timeExpired = (System.currentTimeMillis() - lastFetchTime) > REFRESH_INTERVAL_MS;
+                boolean countReached = totalReplySuccessCount >= POST_LIMIT_BEFORE_REFRESH;
+
+                if (cachedTweetId == null || timeExpired || countReached) {
+                    logger.info("✨ Cache Refresh Triggered (Time: {} | Count: {}). Fetching new ID...",
+                            timeExpired, countReached);
+                    cachedTweetId = tweetServiceNew.extractTweetId(targetUserId, account);
+                    lastFetchTime = System.currentTimeMillis();
+                    totalReplySuccessCount = 0;
+                } else {
+                    logger.info("♻️ Using cached Tweet ID: {}. (Total successes: {})",
+                            cachedTweetId, totalReplySuccessCount);
+                }
+
+                // 2. Execute the Reply
+                logger.info("📤 Sending reply from account: {}", account);
+                tweetServiceNew.executeReplyOnly(cachedTweetId, account);
+
+                // 3. Increment success counter
+                totalReplySuccessCount++;
+                logger.info("✅ Reply sent successfully! Total count: {}", totalReplySuccessCount);
+
+            } catch (Exception e) {
+                logger.error("❌ Failed for {}: {}", account, e.getMessage());
+                if (e.getMessage().contains("429")) {
+                    cachedTweetId = null;
+                }
+            }
+        } else {
+            logger.warn("⏸️ [SKIPPED] {} is in 15-min cooldown.", account);
+        }
+
+        // Rotate to next account
+        currentAccountIndex = (currentAccountIndex + 1) % accounts.length;
+    }
+    //@Scheduled(fixedDelay = 60000)
+    public void executeRotationOldVeryNew() {
         String account = accounts[currentAccountIndex];
         String targetUserId = "1718094385378643968";
 
@@ -162,6 +212,45 @@ public class TwitterAutomationScheduler {
         } else {
             logger.info("Account {} is still cooling down. Waiting for next window.", account);
         }
+    }
+
+
+    /**
+     * Checks if we should refresh based on the 50th minute of every hour.
+     * Refreshes if:
+     * - Current minute is >= 50 AND we haven't refreshed in this hour's 50-59 window
+     */
+    private boolean shouldRefreshAtMinute50() {
+        if (lastFetchTime == 0) {
+            return true; // First run ever
+        }
+
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime lastFetch = LocalDateTime.ofInstant(
+                Instant.ofEpochMilli(lastFetchTime),
+                ZoneId.systemDefault()
+        );
+
+        int currentMinute = now.getMinute();
+        int currentHour = now.getHour();
+        int lastFetchHour = lastFetch.getHour();
+        int lastFetchMinute = lastFetch.getMinute();
+
+        // If current time is at or past the 50th minute
+        if (currentMinute >= 50) {
+            // Check if we already refreshed in this hour's 50-minute window
+            if (currentHour == lastFetchHour && lastFetchMinute >= 50) {
+                return false; // Already refreshed this hour
+            }
+            return true; // Time to refresh!
+        }
+
+        // If we're in a new hour and haven't refreshed since last hour's 50th minute
+        if (currentHour != lastFetchHour && lastFetchMinute < 50) {
+            return false; // Wait until this hour's 50th minute
+        }
+
+        return false; // Not time yet
     }
 }
 
