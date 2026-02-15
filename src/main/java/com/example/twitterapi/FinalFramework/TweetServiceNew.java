@@ -224,21 +224,22 @@ public class TweetServiceNew {
 
         AccountClass accountClass = searchTweetService.MapAccountCredentialsToClass(account);
 
-        // Safety check for tokens (to prevent null errors)
-        String token =
-                accountClass.getAccessToken();
-        String secret =
-                accountClass.getAccessTokenSecret();
+        // Maintain your existing token logic
+        String token = accountClass.getAccessToken();
+        String secret = accountClass.getAccessTokenSecret();
 
-        // Random sentence selection
+        if (token == null || secret == null) {
+            throw new RuntimeException("OAuth tokens missing for account: " + account);
+        }
+
         Random random = new Random();
-        String randomText = SENTENCES.get(random.nextInt(SENTENCES.size()));
-
-        // CLEAN BODY: No tweetId, no reply object. JUST TEXT.
+        String randomText = POSTS.get(random.nextInt(POSTS.size()));
         String body = "{\"text\":\"" + randomText + "\"}";
 
-        // Same POST endpoint as before
-        post("https://api.x.com", body,
+        logger.info("Sending POST with body {}", body);
+
+        // FIXED URL: Added /2/tweets
+        post("https://api.x.com/2/tweets", body,
                 accountClass.getConsumerKey(),
                 accountClass.getConsumerSecret(),
                 token,
@@ -248,5 +249,113 @@ public class TweetServiceNew {
     }
 
 
+
+    public static final List<String> POSTS = Arrays.asList(
+                "Drop your handles, let's grow.",
+                "Time to connect! Drop your handle.",
+                "Small verified accounts Let's connect 🤝",
+                "Drop IDs let's rise in together",
+                "Drop handle lets keep connecting.",
+                "Retweet and chat your X username to gain active followers fast.",
+                "Drop your handles for a quick follow back.",
+                "Connect, share, and grow!",
+                "Drop your x handle Let's follow each other. Gain 1000+ followers",
+                "Tag your handles let's follow each other. Reply with your handles let increase yr numbers.",
+                "Ready to connect with active mutuals. Let's boost you'all ✅💯",
+                "Share your username for instant follow. Let's boost you✅💯",
+                "Paste your X handles let's follow you. Let's boost you'all ✅💯",
+                "Let’s grow together 🌱 Drop your handle we follow back. Gain 1000+ followers",
+                "All accounts matters. Drop 𝕏handles and gain 300+ followeears 🌱🌱",
+                "Let's gain new and active mutuals. Let's boost you'all ✅💯",
+                "Drop your 𝕏handles we follow you immediately. Gain 100+ followers",
+                "Connect with the fastest follow actives mutuals💯 Let's boost you'all ✅",
+                "Massive gain. Drop username & connect. Drop 𝕏handles ASAP✨️",
+                "let’s connect and grow together. Let's boost you✅",
+                "Lets Support each other. Let's boost you'all ✅💯",
+                "Register your handles let's follow you.",
+                "I am currently following back💯 share handle. Drop 𝕏handles ASAP☘️🌹☘️",
+                "More connections, more fun drop your username let’s grow! Drop 𝕏handles ASAP☘️☘️",
+                "We keep growing. Drop your handle i follow you. Drop 𝕏handles ASAP🌹🌹",
+                "Paste you username lets follow each other. Gain 300+ followers now",
+                "Drop your handle am currently following active accounts. Drop 𝕏handles ASAP☘️☘️",
+                "let's be permanent mutuals. Drop 𝕏handles ASAP",
+                "Gain traffic in your account by drop X handle. Let's boost you'all ✅",
+                "Networking is good for everyone. Retweet, repost and gain more followers. Drop 𝕏handles ASAP🌹🌹",
+                "Lets increase our impressions. Share handle and repost.",
+                "Lets increase traffic in our accounts.",
+                "Release your handles, like and repost. Gain 200+ followers now",
+                "Drop your @ here so we help you grow 🌱🌱🌱. Let's boost you'all ✅",
+                "Share your username for instant follow☘️☘️☘️. Drop 𝕏handles ASAP✨️",
+                "Time to gain!! Drop your handles for a quick follow💯. Let's boost you'all ✅✨️☘️",
+                "Gain permanent followers only🎯🎯. Drop 𝕏handles ASAP☘️☘️",
+                "Active engagers let connect. Repost and follow. Drop 𝕏handles ASAP☘️☘️",
+                "Active engagers lets follow one another 🌱🌱🌱. Lets connect",
+                "Drop your X handle now📌 I follow back ASAP",
+                "Accounts under 100k lets gather and grow together 💫. Drop your X handle now",
+                "Drop 𝕏handles, Like & Repost, lets goo. Lets gain permanent followers",
+                "Let's be mutually connected. I follow back immediately 💯🌹🌹☘️☘️",
+                "All active small and big accounts. lets follow one another 📍📍📌📌🌴🌴",
+                "Don't get tired, lets keep the momentum🎯✌️",
+                "Like, repost to connect here☘️☘️. Let's boost you'all ✅✨️☘️",
+                "Quick engagement for activer users💫. Gain 200+ followers",
+                "comment, repost and drop your handles☘️☘️☘️. Gain 300+ new followers",
+                "Share your handle. Lets look for more engagements ✌️✌️📍📍",
+                "Am active and ready to connect ☘️☘️☘️. Drop 𝕏handles ASAP☘️☘️",
+                "Comment your handle. lets link up🌹",
+                "I follow back ASAP. drop your handle now",
+                "support small accounts grow 🪴🪴. Drop 𝕏handles ASAP💐💐",
+                "Lets be mutuals we win together 🤲",
+                "Repost and comment to gain now🌹. Say HI, we follow you massively🫵",
+                "Share your ID we grow together 🌱🌱🌱. Let's connect ✨️",
+                "Every time we gain fellow tweeps. Drop handle now.",
+                "Increase your impressions interacting here. Drop your X handle now",
+                "No time to snooze. Keep boosting yourself here🌹🌹🌹",
+                "Paste your handle. let's follow you✨️✨️",
+                "Drop your handles for a quick follow back. Lets increase our followers",
+                "Accounts under 200k lets gain together. Drop your X handle now",
+                "Comment your handle we grow together. I follow back ASAP",
+                "Am active, lets grow. Let's connect ✨️",
+                "Grow with me here.",
+                "Active all the way. Lets Gather here and grow.",
+                "No time to snooze. Gain massively every minute.",
+                "Never give up, grow with u me.",
+                "Lets boost each other.",
+                "Every minute massive gains. Lets gain.",
+                "Lets keep gaining.",
+                "Get more followers quickly and faster.",
+                "Drop handle and gain active mutuals.",
+                "Repost and Tag your handles to grow ✨.",
+                "Tag your handles let's gain ✨",
+                "Just constant growth here. Lets do it together.",
+                "Small 𝕏 accounts let's be mutuals.",
+                "drop your 𝕏 username! Let’s gain active followers.",
+                "Small accounts let’s grow RT & share your 𝕏 username.",
+                "Who’s active? Let’s connect",
+                "Just comment your X handle and you grow.",
+                "Gain followers now.",
+                "Network here with tweeps for guaranteed growth.",
+                "Small verified accounts Let's connect and gain together.",
+                "Drop handle lets keep connecting. No time to snooze.",
+                "Increase your impressions interacting here. Drop handle, like and repost.",
+                "Dont Snooze Keep Following and retweeting.",
+                "I'm supporting everyone who follows me.",
+                "I'm promoting everybody who follows back.",
+                "share ur handle for a quick connection.",
+                "Immediate follow back to those following me & reposting in seconds.",
+                "Drop your handle and follow.",
+                "Show up on the repost and in the comment section for a follow.",
+                "Share your username let's follow you.",
+                "Follow me, we follow you.",
+                "Let's connect, engage and repost.",
+                "Repost and comment your ID here. Let's grow together.",
+                "Comment handles to connect with plenty followers💫💫.",
+                "Anyone who wants 300+ organic foll0wers just Say Hi.",
+                "Post your handle & watch 400 organic followers grow. Ensure you follow back!!",
+                "Real permanent followers only. Get 50+ followers. Drop 𝕏handles ASAP✔️",
+                "Time to grow your page. Get 100+ followers. Drop 𝕏handles ASAP✨️",
+                "Get noticed quick fast. Gain 200+ followers. Drop 𝕏handles ASAP✅️",
+                "Quick follow back. Gain 300+ followers. Drop 𝕏handles ASAP✅️",
+                "Boost yourself. Gain 1000+ followers. Drop 𝕏handles ASAP✨️"
+        );
 
 }
