@@ -26,11 +26,11 @@ public class TwitterAutomationScheduler {
     private TweetServiceNew tweetServiceNew;
 
     // List of accounts to rotate through
-    private final String[] accounts = {RONENNI, TUJI_MAN, AMKENYAN, INSPRING};
+    private final String[] accounts = {INSPRING};
     private int currentAccountIndex = 0;
 
     // Store the last fetched tweet ID and the time it was fetched
-    private String cachedTweetId = null;
+    private String cachedTweetId = "2014954083640054053";
     private long lastFetchTime = 0;
     private static final long FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
 
@@ -42,7 +42,20 @@ public class TwitterAutomationScheduler {
     // Each account posts twice (4 accounts * 2 = 8 posts total)
     private static final int POST_LIMIT_BEFORE_REFRESH = 8;
 
-    @Scheduled(fixedDelay = 900000) // 15 minutes = 900,000ms
+    @Scheduled(fixedDelay = 60000)
+    public void testBrowserReply() {
+        XBrowserPoster poster = new XBrowserPoster();
+        try {
+            poster.login("tolman_bri57619", "ghsjg473#$_@"); // NEVER hardcode – use env/config!
+            poster.replyToTweet("https://x.com/user/status/2022703783357083806", "Your random reply here");
+        } catch (Exception e) {
+            logger.error("Browser automation failed: {}", e.getMessage(), e);
+        } finally {
+            poster.close();
+        }
+    }
+
+    //@Scheduled(fixedDelay = 900000) // 15 minutes = 900,000ms
     public void executeRotation() {
         String account = accounts[currentAccountIndex];
         String targetUserId = "1718094385378643968";

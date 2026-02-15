@@ -134,6 +134,17 @@
             <version>8.12.1</version> <!-- Use the latest 2026 stable version -->
         </dependency>
 
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.18.1</version>  <!-- or latest in 2026 -->
+        </dependency>
+        <!-- WebDriverManager for auto ChromeDriver -->
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>5.9.2</version>
+        </dependency>
 
     </dependencies>
 
