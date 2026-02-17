@@ -2,7 +2,6 @@ package com.example.twitterapi;
 
 import com.example.twitterapi.FinalFramework.OAuthSignatureGenerator;
 import com.example.twitterapi.NewFrameWork.TwitterSearch.TwitterConfig;
-import com.example.twitterapi.OldFramework.TwitterLoginService;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -15,12 +14,12 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 public class TwitterApiApplication implements CommandLineRunner {
 
     private final OAuthSignatureGenerator oAuthSignatureGenerator;
-    @Value("${twitter.email}")
-    private String email;
-    @Value("${twitter.username}")
-    private String username;
-    @Value("${twitter.password}")
-    private String password;
+    //@Value("${twitter.email}")
+    //private String email;
+    //@Value("${twitter.username}")
+    //private String username;
+    //@Value("${twitter.password}")
+    //private String password;
 
     public static final String TUJI_MAN="tuji_man";
     public static final String AMKENYAN="amkenyann";
@@ -50,11 +49,11 @@ public class TwitterApiApplication implements CommandLineRunner {
     private Runnable getLoginRunnable() {
         return () -> {
             try {
-                TwitterLoginService loginService = new TwitterLoginService();
+                //TwitterLoginService loginService = new TwitterLoginService();
                 //loginService.login(username, password);
                 //loginService.login(email,username, password);
                 //oAuthSignatureGenerator.signatureGenerator();
-                System.out.println("Login successful for user: " + username);
+                //System.out.println("Login successful for user: " + username);
             } catch (Exception e) {
                 e.printStackTrace();
             }

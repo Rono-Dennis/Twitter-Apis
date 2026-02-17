@@ -1,6 +1,5 @@
 package com.example.twitterapi.FinalFramework;
 
-import com.example.twitterapi.NewFrameWork.TwitterService;
 import io.github.bucket4j.Bucket;
 import io.github.bucket4j.ConsumptionProbe;
 import org.springframework.beans.factory.annotation.Autowired;

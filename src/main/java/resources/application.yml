@@ -1,0 +1,79 @@
+#spring:
+#  data:
+#    redis:
+#      host: 192.180.4.13
+#      port: 6379
+#      password: rootsmart@123  # Add this line exactly
+
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+
+
+twitter:
+  search:
+    accounts:
+      default:
+        endpoint: "https://api.twitter.com/2/tweets/search"
+        account: "default_account"
+        username: "default_user"
+        password: "default_password"
+        bearer-token: "AAAAAAAAAAAAAAAAAAAAAOjWxgEAAAAA4DgFrnwjJlTIF3QXBkXzq557lU0%3DDR5E4qaAwI00wqBMMlSQC8FH8Ul5UouleNHJCsUPsRbZqV41aI"
+        account-type: "free"
+        consumer-key: "GezGdtRwV9sysDlQ5OyGCr0wy"
+        consumer-secret: "rIX559L1TzSsQLiFdjgWaYHHr1qdnuFTuzSA8YMaRluuo3m88c"
+      tuji_man:
+        endpoint: "https://api.twitter.com/2/tweets/search"
+        account: "default_account"
+        username: "default_user"
+        password: "default_password"
+        bearer-token: "AAAAAAAAAAAAAAAAAAAAAMinxgEAAAAALqsjrvW6lQHOkeiXReLRrE%2Ft64I%3D7dW8ZujIX7e3XnmpompLUU250l3EyQlm9PjTABKvKEJtVUMugf"
+        account-type: "free"
+        consumer-key: "tuzCVskV3TGxWsJNX5bGq1Onh"
+        consumer-secret: "3qgAG169By4maB9tNOKviJD5VmPQusX6VNV9gDa0oUJSptcMxz"
+        access_token: "1868323394946482176-rgqWdJeMA2Rno04PfLjzp11ncIU6RP"
+        Access_Token_Secret: "MlcGZ6rwRFAtwLJi2upouVthRHneWJjFKaem5LjCT8BnO"
+      amkenyann:
+        endpoint: "https://api.twitter.com/2/tweets/search"
+        account: "default_account"
+        username: "default_user"
+        password: "default_password"
+        bearer-token: "AAAAAAAAAAAAAAAAAAAAAOjWxgEAAAAAwflv8cSELZZ8uN9%2BrbfbybRFqWs%3DevqM5pZ3Payi7wsOUQMeQzw1zm4QOwhEzSd41QMQen686iCxEQ"
+        account-type: "free"
+        consumer-key: "zQBBbVQxlPZadrtJxRWuNIT01"
+        consumer-secret: "VXbZ52jDuQwi4KQfNCGvHpLnKHR0kO6KeePx8JItus18xe9Lan"
+        access_token: "930076057448927237-JBIcpsjuWdnjcHsBM6BrkmpGulPxG8p"
+        Access_Token_Secret: "zCWhTl1M0yOdRItn3iO8006V0GkeMRG303WTYZ6OvNmOs"
+      inSpring:
+        endpoint: "https://api.twitter.com/2/tweets/search"
+        account: "default_account"
+        username: "default_user"
+        password: "default_password"
+        bearer-token: "AAAAAAAAAAAAAAAAAAAAAJ155QEAAAAAupLyJFgSP2jeam52uuf8nov6drw%3DgMBTeKmf1RfOJhwGmaVNcXXsPrZ0BwlRgMFXsRAmiAiCy8L3wa"
+        account-type: "free"
+        consumer-key: "NhNdnZQMqsb7BjVjV61NzcvkH"
+        consumer-secret: "clwI4iz0kGNtZAsMkPanlMhD74cyuP0sN3fKvFxmV0F92utZEb"
+        access_token: "1869059994601037824-4DD13BpBPvqrv2eo5B21VFQI1FWydv"
+        Access_Token_Secret: "YYcVOzFv7GdDOCJckOt6nGTl9mcEvDfdvOBs9Vr7e9ASC"
+        client_id: "VFBKRkJjRTJSUktSXzNJVnh0VTU6MTpjaQ"
+        client_secret: "xF27bp3uurDlKEYFj2dOgIpvYClNtEt8RQt5f1kq1jJ4T98PfY"
+      ronenni:
+        endpoint: "https://api.twitter.com/2/tweets/search"
+        account: "default_account"
+        username: "default_user"
+        password: "default_password"
+        bearer-token: "AAAAAAAAAAAAAAAAAAAAACB65QEAAAAAsd1I8ExBvAO8de7CFBddBQbbSm8%3Dcyw6GJKaIdrUGcbDwc0bfsrbdHBOD3LCWPLvwPloGjexVZ6GnB"
+        account-type: "free"
+        consumer-key: "FUqMiR9K96PgUZCK5vy5JV1kR"
+        consumer-secret: "9F3ddHV4GmTot2CIsHCVixVY6MQli7u28s78edXweaJIIegP0Z"
+        access_token: "1929376878118273024-JeLE330jn1b6WRgELUEiwg8xlAM5TP"
+        Access_Token_Secret: "lyFOQHZ01pr7gi2YkTdUDK4mRpbASisPIt4zhsVJEGtBw"
+        client_id: "WDA0ZHdvWTdodS1DSVlsa1Z3NkI6MTpjaQ"
+        client_secret: "mSiAW0PnyBwmDoZNzxgxTnxfWBxWlVgD3ckdclB9Fj9JaZuTiq"
+      variables:
+        user_id: "1871635296359440385"
+        twitter_id: "1871284409481269597"
+        teenairobian_user_id: "1718094385378643968"

@@ -1,6 +1,5 @@
 package com.example.twitterapi.FinalFramework;
 
-import com.example.twitterapi.NewFrameWork.TwitterService;
 import io.github.bucket4j.Bucket;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
